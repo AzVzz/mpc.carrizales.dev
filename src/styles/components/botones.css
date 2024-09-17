@@ -1,0 +1,46 @@
+button,
+.botonWhatsapp,
+.botonVerMas{
+    padding: 8px 16px; /* Agrega relleno alrededor del contenedor 8px top y botom, 16px left y right */
+    border: none; /* Quita el borde de los botones */
+    border-radius: 3px; /* Redondea el borde de los botones */
+    cursor: pointer; /* Cursor al botón */
+    width: 130px;
+    height: 40px;
+    font-family: Helvetica, sans-serif;
+    font-size: 15px;
+    background-color: var(--AzulPrincipal);
+    color: white;
+}
+button:hover{
+    background-color: var(--AzulObscuro);
+}
+.botonIniciarSesion{
+    font-size: 20px;
+    width: 100%;
+}
+.botonWhatsappLogin{
+    background-color: var(--VerdeWhatsApp);
+    color: white;
+}
+.botonWhatsappLogout{
+    background-color: white;
+    border: var(--VerdeWhatsApp) solid 1px;
+    color: var(--VerdeWhatsApp);
+}
+.botonVerMas{
+    background-color: var(--AzulPrincipal); /* Color del fondo */
+    color: white; /* Color del texto */
+}
+.botonRojoOscuro{
+    background-color: var(--RojoObscuro);
+}
+.botonRojoMedio{
+    background-color: var(--RojoMedio);
+}
+.botonRojoClaro{
+    background-color: var(--RojoClaro);
+}
+.botonRojoSuave{
+    background-color: var(--RojoSuave);
+}

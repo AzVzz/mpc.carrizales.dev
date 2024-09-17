@@ -1,0 +1,165 @@
+/* Superposición que cubre toda la pantalla */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 12px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+    border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+    border: 3px solid #f1f1f1;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/* Contenedor del contenido del modal */
+.modal-content {
+  background: white;
+  border-radius: 10px;
+  max-width: 550px;
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close-button:hover {
+    color: white;
+}
+
+.ContenedorZAP {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+
+.ZonaAgregarPlomero{
+    background-color: #fff;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 550px;
+    width: 100%;
+    gap: 10px;
+    margin: 0 auto;
+}
+
+/* Botón de cerrar */
+.modal-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+  background-color: white;
+  border-radius: 50px;
+}
+
+.TituloAgregarPlomero{
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 1.7em;
+    width: 100%;
+    grid-column: span 2;
+}
+
+.label--a-p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.texto--a-p {
+    font-size: .9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.input--a-p {
+    padding: 7px;
+    font-size: .8em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.input--a-p:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.btn-ap{ 
+    background-color: #212121;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+    text-align: center;
+    grid-column: span 2;
+    margin-top: 20px;
+}
+
+
+.texto--a-p-s{
+    font-size: .9em;
+    color: #555;
+}
+.servicios-container {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 7px;
+    margin-top: 5px;
+    width: 100%;
+    max-width: 300px;
+    background-color: #f9f9f9;
+    height: 120px;
+    overflow-y: auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 5px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.servicio-checkbox {
+    display: block;
+    margin-bottom: 6px;
+    font-size: .8em;
+}
+  

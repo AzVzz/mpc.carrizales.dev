@@ -1,0 +1,69 @@
+.RegistroExitoso,
+.RegistroFallido,
+.RegistroUsuarioExistente,
+.CodigoIncorrecto{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 20px);
+    height: 45px;
+    border-radius: 6px;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    bottom: -60px;
+    left: 10px;
+    z-index: 1000;
+    box-sizing: border-box;
+    transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+    opacity: 0;
+}
+.RegistroExitoso p,
+.RegistroUsuarioExistente p,
+.RegistroFallido p{
+    font-size: 1.1em;
+}
+
+.RegistroExitoso{
+    background-color: #1DB954;
+}
+.RegistroExitoso p{
+    color: black;
+}
+
+.RegistroUsuarioExistente,
+.CodigoIncorrecto{
+    background-color: #F7E03C;
+}
+.RegistroUsuarioExistente p,
+.CodigoIncorrecto p{
+    color: black;
+}
+
+.RegistroFallido{
+    background-color: #B7002A;    
+}
+.RegistroFallido p{
+    color: white;
+}
+.show {
+    bottom: 10px;
+    opacity: 1;
+    transform: translateY(0);
+}
+.hide {
+    opacity: 0;
+    transition: 1s;
+    transform: translateY(60px);
+}
+
+
+/* Estilos específicos para pantallas más grandes (computadoras) */
+@media (min-width: 768px) {
+    .RegistroExitoso,
+    .RegistroFallido,
+    .RegistroUsuarioExistente,
+    .CodigoIncorrecto {
+        width: 400px; /* Un ancho fijo más pequeño para computadoras */
+        left: calc(50% - 200px); /* Centra la notificación horizontalmente */
+    }
+}

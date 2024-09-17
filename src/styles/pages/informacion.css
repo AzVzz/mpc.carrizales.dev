@@ -1,0 +1,215 @@
+.pantallaPrincipal {
+    width: 100%;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infoPlomero {
+    background-color: white;
+    width: 90%;
+    max-width: 400px; /* Asegura que la tarjeta no sea demasiado ancha */
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    font-family: Helvetica, sans-serif;
+    padding: 20px; /* Añadir padding interno */
+}
+
+.headerPlomero {
+    position: relative;
+    background-color: #f5f5f5;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee; /* Añadir una línea en la parte inferior */
+}
+
+.cuadroImagen {
+    width: 120px;
+    height: 120px;
+    background-color: yellow;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto;
+    border: 3px solid white; /* Añadir un borde blanco alrededor de la imagen */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Añadir una sombra */
+}
+
+.informacion-imagenPlomero {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nombrePlomero {
+    padding: 15px;
+}
+
+.nombrePlomero h2 {
+    margin: 10px 0 5px;
+    font-size: 24px;
+}
+
+.nombrePlomero p {
+    color: #555;
+    margin: 0;
+}
+
+.detallesPlomero {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9; /* Fondo gris claro para diferenciar de la tarjeta principal */
+}
+
+.detallesPlomero div {
+    text-align: center;
+}
+
+.detallesPlomero span {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.reconocimientos {
+    padding: 15px;
+}
+
+.reconocimientos h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    text-align: left; /* Alineación a la izquierda */
+}
+
+.reconocimientos-iconos {
+    display: flex;
+    justify-content: space-around;
+}
+
+.icono {
+    text-align: center;
+    width: 80px;
+}
+
+.icono img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.icono p {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.botonInfoVolver {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.botonInfoVolver:hover {
+    background-color: #0056b3;
+}
+
+/* Modal */
+.modal{
+    display: none;
+    position: fixed;
+    z-index: 1;
+    padding-top: 100px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.9);
+}
+.modal-content{
+    margin: auto;
+    display: block;
+    width: 80;
+    max-width: 700px;
+}
+.modal-content, .close{
+    animation-name: zoom;
+    animation-duration: 0.3s;
+}
+
+.botones{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+@keyframes zoom {
+    from {transform: scale(0)}
+    to {transform: scale(1)}
+}
+.close{
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.close:hover,
+.close:focus{
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .pantallaPrincipal{
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
+    .headerPlomero{
+        padding: 20px 20px;
+    }
+    .infoPlomero {
+        width: 100%;
+        max-width: none;
+    }
+    .detallesPlomero {
+        flex-direction: row;
+    }
+    .detallesPlomero div {
+        margin-bottom: 10px;
+    }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+    .infoPlomero {
+        width: 85%;
+    }
+}
+
+/* Escritorio */
+@media (min-width: 769px) {
+    .infoPlomero {
+        width: 70%;
+    }
+}
+
+/* Pantallas grandes */
+@media (min-width: 1366px) {
+    .infoPlomero {
+        width: 400px;
+    }
+}

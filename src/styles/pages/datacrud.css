@@ -1,0 +1,109 @@
+/*
+
+Parte del codigo DataCRUD.jsx
+
+*/
+.DataCRUD-Wrapper {
+  width: 100%; /* Usa el 100% del ancho disponible dentro del contenedor principal */
+  display: flex;
+  justify-content: flex-start; /* Alinea elementos al inicio (izquierda) */
+  align-items: flex-start; /* Alinea elementos en la parte superior */
+  flex-grow: 1;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.ZonaBotones {
+    width: 20%;
+    background-color: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.ZonaBotones button {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.ZonaTablas {
+    width: 80%;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    height: 100%;
+}
+
+
+/*
+
+Tablas
+
+*/
+
+.Header-Servicios{
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.titulo-servicios{
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 1.7em;
+}
+
+.tabla-container{
+  width: 100%;
+  overflow-x: auto; /* Para permitir el desplazamiento horizontal*/
+}
+
+.tablaServicios {
+  width: 100%;
+  min-width: 1200px;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 17px;
+  text-align: left;
+}
+  
+.tablaServicios th,
+.tablaServicios td {
+  padding: 10px;
+  border: 1px solid #000; /* Borde negro */
+}
+  
+.tablaServicios th {
+  background-color: #f2f2f2;
+}
+
+/* BOTONES TABLA EDITAR Y EMILINAR SERVICIOS */
+.tabla-acciones--eliminar{
+  background-color: var(--RojoMedio);
+  width: 100px;
+}
+.tabla-acciones--eliminar:hover{
+  background-color: var(--RojoClaro);
+}
+
+.tabla-acciones--editar{
+  width: 100px;
+}
+  
+@media (max-width: 600px) {
+  .tablaServicios {
+    font-size: 14px;
+  }
+  
+  .tablaServicios th,
+  .tablaServicios td {
+    padding: 8px;
+  }
+}
+  

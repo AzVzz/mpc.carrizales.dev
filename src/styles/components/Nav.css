@@ -1,0 +1,143 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 16px;
+    position: relative;
+}
+.menu-button,
+.icon-button {
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    width: auto;
+}
+.menu-button:hover{
+    background-color: white;
+    color: #1a1a1a;
+}
+
+.logo {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 250px;
+    background-color: #ffffff;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 20;
+    padding: 20px;
+}
+
+.side-menu.visible {
+    transform: translateX(0);
+}
+
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 6px;
+}
+
+.menu-item:hover {
+    background-color: #f0f0f0;
+    color: #1a1a1a;
+}
+
+.menu-item.active {
+    background-color: #f0f0f0;
+    color: #1a1a1a;
+}
+
+.navbar-button{
+    width: 150px;
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+}
+
+.icon:hover {
+    width: 24px;
+    height: 24px;
+    color: black;
+}
+
+@media (min-width: 768px) {
+    .header{
+        flex-direction: row-reverse;
+        z-index: 1;
+        
+    }
+    .menu-button {
+        display: none;
+    }
+
+    .side-menu {
+        position: relative;
+        transform: translateX(0);
+        height: auto;
+        width: auto;
+        background-color: transparent;
+        box-shadow: none;
+        display: flex;
+        gap: 20px;
+        padding: 0;
+        flex-direction: row;
+    }
+    .menu-item {
+        color: #ffffff; /* Ajustar color de los enlaces */
+        background-color: transparent; /* Sin fondo */
+    }
+    .menu-nav{
+        display: flex;
+        flex-direction: row;
+    }
+    .icon{
+        display: none;
+    }
+}

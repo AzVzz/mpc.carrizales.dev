@@ -1,0 +1,66 @@
+.formulario--register--login{
+    width: 100%; /* Asegura que el formulario ocupe todo el ancho del contenedor */
+    max-width: 500px; /* Limita el ancho máximo para evitar que sea demasiado grande en pantallas más grandes */
+    margin: 0 auto; /* Centra el formulario en la pantalla */
+    padding: 15px; /* Añade un poco de espacio alrededor del contenido */
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.PantallasSesion{
+    width: 100%;
+    padding: 20px 0px;
+}
+
+.formulario__opcionespassword{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.formulario__opcionespassword label{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.formulario__opcionespassword p {
+    color: var(--AzulPrincipal);
+    user-select: none;
+}
+
+.formulario__opcionespassword p:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.iniciarSesion--Registrarse {
+    width: 100%; /* El botón también debe ocupar todo el ancho */
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .formulario--register--login {
+        width: 100%;
+        box-shadow: none; /* Puede eliminar la sombra para un diseño más plano en móviles */
+    }
+    
+    .PantallasSesion{
+        width: 100%;
+        padding: 10px 0px;
+    }
+    
+    .iniciarSesion {
+        padding: 12px; /* Aumenta ligeramente el padding para hacer el botón más táctil */
+    }
+    .contraseñaOlvidada p {
+        font-size: 13px;
+    }
+}

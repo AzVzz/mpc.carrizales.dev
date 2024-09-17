@@ -1,0 +1,121 @@
+.label{
+    width: max-content;
+    margin: 5px auto;
+    width: 100%;
+    display: grid;
+    grid-template-areas: "input";
+}
+.input{
+    grid-area: input;
+    width: 100%;
+    font-size: 1.2em;
+    border-radius: 10px;
+    border: 1px solid gray;
+    padding: .7rem 1.5rem;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.input:focus{
+    border: solid 1px;
+    border-color: var(--AzulPrincipal);
+    outline: none;
+    box-sizing: border-box;
+}
+.texto_label{
+    grid-area: input;
+    z-index: 8;
+    width: max-content;
+    margin-left: 1rem;
+    align-self: center;
+    height: auto;
+    display: flex;
+    align-items: center;
+    transition: transform .2s;
+    transform-origin: center left;
+    margin-bottom: 15px;
+}
+.input:focus + .texto_label,
+.input:not(:placeholder-shown) + .texto_label
+{
+    transform: translateY(-125%) scale(.7);
+    background: white;
+}
+.input option:hover {
+    padding: 0.7rem; /* Espaciado dentro de las opciones */
+}
+
+/* Fondo oscuro que cubre toda la pantalla */
+.VerificationOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Fondo oscuro semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999; /* Asegúrate de que esté por encima de otros elementos */
+    pointer-events: auto;
+}
+body.modal-open {
+    overflow: hidden; /* Evita el desplazamiento del fondo */
+}
+/* Estilo del cuadro de verificación */
+.VerificationBox {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    text-align: center;
+    pointer-events: auto;
+}
+
+/* Botón de cerrar */
+.VerificationBox .close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--AzulPrincipal); /* Cambia esto al color deseado */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Diseño de la entrada de verificación y botón de verificar */
+.VerificationBox input {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid gray;
+    border-radius: 10px;
+    font-size: 1em;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+.VerificationBox button {
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--AzulPrincipal);
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.VerificationBox button:hover {
+    background: var(--AzulObscuro); /* Cambia esto al color deseado para el hover */
+}
+
+@media (min-width: 768px){
+}

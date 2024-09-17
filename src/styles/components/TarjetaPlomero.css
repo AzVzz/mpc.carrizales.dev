@@ -1,0 +1,191 @@
+
+/* Tarjeta */
+.card{
+    width: 330px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    background-color: #fff;
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+    z-index: 1;
+    
+}
+
+/* Imaegn */
+.card-img{ 
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background-color: #f8f8f8;
+}
+
+/* Contenido tarjeta*/
+.card-content{
+    padding: 16px;
+}
+
+/* Calificación y Disponibilidad*/
+.card-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+/* Calificación */
+.rating{
+    display: flex;
+    align-items: center;
+}
+
+/* Cada estrella */
+.star {
+    width: 20px;
+    height: 20px;
+    fill: var(--GrisObscuro); /* Color para estrellas no llenas */
+    stroke: #333; /* Color del borde de la estrella */
+    margin-right: 2px;
+}
+
+/* Estrella completa */
+.star.filled {
+    fill: #000; /* Color para estrellas llenas */
+    stroke: #000;
+}
+
+/* Número de calificación */
+.rating-text{
+    margin-left: 8px;
+    font-size: 0.875rem;
+    color: #000;
+    font-weight: bold;
+}
+
+/* Tarjeta de Disponibilidad */
+.badge{
+    font-size: 0.74rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+/* No Disponibilidad */
+.badge-no{
+    background-color: var(--RojoSuave);
+    color: black;
+}
+/* Disponibilidad */
+.badge-yes{
+    background-color: var(--VerdeSuave);
+    color: #333;
+}
+
+/* Nombre Plomero */
+.card-title{
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin: 8px 0;
+    text-align: left;
+}
+
+/* Género y Años de experiencia*/
+.card-subtitle{
+    font-size: 0.875rem;
+    color: #777;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+/* Apartado de Dias de trabajo y Lugar */
+.card-details{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+/* Dias de trabajo y Lugar */
+.detail{
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #555;
+}
+
+/* Icono calendario y marcador */
+.detail svg{
+    margin-right: 4px;
+}
+
+/* Apartado servicios */
+.card-services{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+/* Nombre de servicio(s) */
+.service {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* Icono servicio(s) */
+.service svg {
+    margin-right: 4px;
+    width: 17px;
+    height: 17px;
+    stroke: #555;
+}
+
+.button{
+    width: 100%;
+    padding: 8px 16px;
+    font-size: 1rem;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.button:hover{
+    background-color: #333;
+}
+
+
+
+
+.ZonaBusqueda-texto{
+    font-family: sans-serif;
+    font-weight: 100;
+    font-size: 20px;
+    padding-bottom: 10px;
+    margin: 0;
+    color: black;
+}
+.caja-servicios{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: sans-serif;
+    padding: 5px;
+}
+.caja-servicios:hover{
+    transition: 0.2s;
+    background-color: var(--AzulPrincipal);
+    border-radius: 3px;
+    color: white;
+}
+
+@media (max-width: 480px){
+    .card{
+        width: 360px;
+    }
+    .card-img{
+        height: 300px;
+    }
+}
