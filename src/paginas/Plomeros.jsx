@@ -1,103 +1,206 @@
-import { useEffect, useState } from 'react'
-import { TarjetaPlomero } from './TarjetaPlomero.jsx'
-import plomeros2 from '../datos/data.jsx';
+import Context from '../contexto/Context';
+import { useEffect, useState, useContext } from 'react';
+import { TarjetaPlomero } from './TarjetaPlomero.jsx';
+import { formatearDiasDeTrabajo } from '../utils/diasTrabajo.js';
+import { ServiciosFiltro } from './ServiciosFiltro.jsx';
+import GETusers from '../dbmpc/Usuarios/GETusers.jsx';
+import Select from 'react-select'; // Importa el componente Select
+import '../styles/pages/Plomeros.css';
 
 export default function Plomeros() {
-
+    const { plumbers, loading, error } = GETusers();
     const [plomeros, setPlomeros] = useState([]);
+    const [filteredPlomeros, setFilteredPlomeros] = useState([]);
+    const { usuario, logeado } = useContext(Context);
+    const [selectedServices, setSelectedServices] = useState([]);
+    const [selectedState, setSelectedState] = useState('');
+    const [selectedMunicipality, setSelectedMunicipality] = useState('');
+    const [municipios, setMunicipios] = useState([]);
 
+    // Lista de estados
+    const estadosMap = {
+        'aguascalientes': 'Aguascalientes',
+        'baja_california': 'Baja California',
+        'baja_california_sur': 'Baja California Sur',
+        'campeche': 'Campeche',
+        'cdmx': 'Ciudad de México',
+        'chiapas': 'Chiapas',
+        'chihuahua': 'Chihuahua',
+        'coahuila': 'Coahuila de Zaragoza',
+        'colima': 'Colima',
+        'durango': 'Durango',
+        'estado_de_mexico': 'Estado de México',
+        'guanajuato': 'Guanajuato',
+        'guerrero': 'Guerrero',
+        'hidalgo': 'Hidalgo',
+        'jalisco': 'Jalisco',
+        'michoacan': 'Michoacán',
+        'morelos': 'Morelos',
+        'nayarit': 'Nayarit',
+        'nuevo_leon': 'Nuevo León',
+        'oaxaca': 'Oaxaca',
+        'puebla': 'Puebla',
+        'queretaro': 'Querétaro',
+        'quintana_roo': 'Quintana Roo',
+        'san_luis_potosi': 'San Luis Potosí',
+        'sinaloa': 'Sinaloa',
+        'sonora': 'Sonora',
+        'tabasco': 'Tabasco',
+        'tamaulipas': 'Tamaulipas',
+        'tlaxcala': 'Tlaxcala',
+        'veracruz': 'Veracruz',
+        'yucatan': 'Yucatán',
+        'zacatecas': 'Zacatecas',
+    };
+
+    // Efecto para actualizar los municipios basados en el estado seleccionado
     useEffect(() => {
-        const fetchPlomeros = async () => {
-            try {
-                const response = await fetch('http://localhost:5000/api/plomeros');
-                const data = await response.json();
-                setPlomeros(data);
-            } catch (error) {
-                console.error('Error al obtener los Plomeros:', error);
-            }
-        };
-  
-        fetchPlomeros();
-    }, []);
-
-    const formatWorkDays = (days) => {
-        if (days.length === 0) return "NoInfo";
-
-        const dayIndices = {
-            'Lun': 1,
-            'Mar': 2,
-            'Mie': 3,
-            'Jue': 4,
-            'Vie': 5,
-            'Sab': 6,
-            'Dom': 7
-        };
-
-        // Convertir días a índices
-        const indices = days.map(day => dayIndices[day]).sort((a, b) => a - b);
-
-        if (indices.length === 1) {
-            return days[0];
-        }
-
-        // Identificar si los días son consecutivos
-        let consecutive = true;
-        for (let i = 1; i < indices.length; i++) {
-            if (indices[i] !== indices[i - 1] + 1) {
-                consecutive = false;
-                break;
+        if (selectedState) {
+            const estadoAmigable = estadosMap[selectedState];
+    
+            if (estadoAmigable) {
+                fetch(`https://mpc.carrizales.dev/api/municipios/${selectedState}`)
+                    .then((response) => response.json())
+                    .then((data) => {
+                        const municipioNames = data.map(municipio => municipio.nombre_municipio);
+                        setMunicipios(municipioNames);
+                    })
+                    .catch((error) => {
+                        console.error('Error al cargar municipios:', error);
+                        setMunicipios([]);
+                    });
             }
         }
+    }, [selectedState]);
 
-        if (consecutive) {
-            return `${days[0]} - ${days[days.length - 1]}`;
+    // Filtrar plomeros por estado, municipio y disponibilidad
+    useEffect(() => {
+        const filterPlomeros = () => {
+            const userState = usuario?.state?.toLowerCase() || estadosMap[selectedState]?.toLowerCase();
+            const userCity = usuario?.city?.toLowerCase() || selectedMunicipality?.toLowerCase();
+
+            const availablePlomeros = plumbers.filter(plomero => {
+                if (!plomero.plumber.WorkingDirections) return false;
+                const direccion = plomero.plumber.WorkingDirections[0];
+                return (
+                    plomero.plumber.available &&
+                    direccion.state.toLowerCase() === userState &&
+                    direccion.city.toLowerCase() === userCity
+                );
+            });
+
+            setPlomeros(availablePlomeros);
+            setFilteredPlomeros(availablePlomeros);
+        };
+
+        if ((usuario && usuario.state && usuario.city) || (selectedState && selectedMunicipality)) {
+            filterPlomeros();
         } else {
-            return `${days[0]}, ${days[1]}, ...`;
+            setPlomeros([]);
+            setFilteredPlomeros([]);
         }
-    }
+    }, [selectedState, selectedMunicipality, plumbers, usuario]);
+
+    // Manejar cambios en los servicios seleccionados
+    const handleServicesChange = (selected) => {
+        setSelectedServices(selected);
+    };
+
+    // Filtrar plomeros según los servicios seleccionados
+    useEffect(() => {
+        if (selectedServices.length === 0) {
+            setFilteredPlomeros(plomeros);
+        } else {
+            const filtered = plomeros.filter(plomero =>
+                plomero.plumber.Services.some(servicio => selectedServices.includes(servicio.name))
+            );
+            setFilteredPlomeros(filtered);
+        }
+    }, [selectedServices, plomeros]);
+
+    if (loading) return <p>Cargando plomeros...</p>;
+    if (error) return <p>Error al cargar plomeros: {error}</p>;
+
+    // Preparar las opciones para React Select
+    const estadoOptions = Object.keys(estadosMap).map(estadoKey => ({
+        value: estadoKey,
+        label: estadosMap[estadoKey],
+    }));
+
+    const municipioOptions = municipios.map(municipio => ({
+        value: municipio,
+        label: municipio,
+    }));
 
     return (
-    <div className="ContenedorPrincipal">
-        <section className="ZonaTarjetas">
-            {plomeros.map(plomero => {
-                const {
-                    name = "NoInfo",
-                    gender = "NoInfo",
-                    yearsExperience = null,
-                    services = "NoInfo",
-                    state = "NoInfo",
-                    city = "NoInfo",
-                    username = "No-Info",
-                    numeroWhatsApp = "NoInfo",
-                    workDays = [],
-                    calification = 0,
-                    disponible = false,
-                } = plomero;
+        <div className="ContenedorPrincipal">
+            <div className="layout">
+                <aside className="sidebar">
+                    <ServiciosFiltro onChange={handleServicesChange} titulo="Servicio requerido"/>
+                </aside>
 
-                const formattedWorkDays = formatWorkDays(workDays);
-                let formattedServices = services.join(', ');
-                if (services.length > 3) {
-                    formattedServices = `${services.slice(0, 3).join(', ')}...`;
-                }
+                <main className="main-content">
+                    <h2>Plomeros disponibles en {usuario ? `${usuario.state} - ${usuario.city}` : selectedState && selectedMunicipality ? `${selectedState} - ${selectedMunicipality}` : "Selecciona un estado y municipio"}</h2>
 
-                return (
-                    <TarjetaPlomero 
-                        key={username}
-                        nombre={name}
-                        genero={gender}
-                        añosexp={yearsExperience}
-                        servicios={formattedServices}
-                        estado={state}
-                        ciudad={city}
-                        nombrePlomero={username}
-                        numeroWhatsApp={numeroWhatsApp}
-                        diasdetrabajo={formattedWorkDays}
-                        calificacion={calification}
-                        disponible={disponible}
-                    />
-                );
-            })}
-        </section>
-    </div>
-  )
+                    {!usuario && (
+                        <>
+                            <div>
+                                <label>
+                                    Selecciona un estado:
+                                </label>
+                                <Select
+                                    options={estadoOptions}
+                                    value={estadoOptions.find(option => option.value === selectedState)}
+                                    onChange={selectedOption => setSelectedState(selectedOption.value)}
+                                />
+                            </div>
+
+                            {selectedState && (
+                                <div>
+                                    <label>Selecciona un municipio:</label>
+                                    <Select
+                                        options={municipioOptions}
+                                        value={municipioOptions.find(option => option.value === selectedMunicipality)}
+                                        onChange={selectedOption => setSelectedMunicipality(selectedOption.value)}
+                                    />
+                                </div>
+                            )}
+                        </>
+                    )}
+
+                    <section className="ZonaTarjetas">
+                        {filteredPlomeros.length > 0 ? (
+                            filteredPlomeros.map(plomero => {
+                                const { id, username = "Sin Nombre de Usuario", plumber: { first_name, last_name, gender, years_experience, rating, available, Services, WorkingDirections, WorkingDay }, phone, profile_picture } = plomero;
+                                const servicios = Services ? Services.map(service => service.name).join(', ') : "No Info";
+                                const diasTrabajo = formatearDiasDeTrabajo(WorkingDay);
+                                const estado = WorkingDirections?.[0]?.state || "No Info";
+                                const ciudad = WorkingDirections?.[0]?.city || "No Info";
+
+                                return (
+                                    <TarjetaPlomero 
+                                        key={id}
+                                        nombre={`${first_name} ${last_name}`}
+                                        genero={gender}
+                                        añosexp={years_experience}
+                                        servicios={servicios}
+                                        estado={estado}
+                                        ciudad={ciudad}
+                                        nombrePlomero={username}
+                                        numeroWhatsApp={phone}
+                                        diasdetrabajo={diasTrabajo}
+                                        calificacion={rating}
+                                        disponible={available}
+                                        profile_picture={profile_picture}
+                                    />
+                                );
+                            })
+                        ) : (
+                            <p>No hay plomeros disponibles para el estado y municipio seleccionados.</p>
+                        )}
+                    </section>
+                </main>
+            </div>
+        </div>
+    );
 }

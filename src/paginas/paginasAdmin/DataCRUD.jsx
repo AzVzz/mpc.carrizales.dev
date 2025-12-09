@@ -1,12 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import '../../styles/pages/datacrud.css'
 import PlomerosCRUD from './PlomerosCRUD'
 import ServiciosCRUD from './ServiciosCRUD'
 import ClientesCRUD from './ClientesCRUD';
+import WrenchIcon from '../../iconos/WrenchIcon';
 
 const DataCRUD = () => {
 
-  const [activeComponent, setActiveComponent] = useState('plomeros'); // 'plomeros' o 'servicios'
+  const [activeComponent, setActiveComponent] = useState(() => {
+    const savedComponent = localStorage.getItem('activeComponent');
+    console.log('Componente guardado:', savedComponent); // <-- Verificar el valor guardado
+    return savedComponent || 'plomeros';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('activeComponent', activeComponent);
+  }, [activeComponent]);
 
   const showPlomeros = () => {
     setActiveComponent('plomeros');
@@ -25,7 +34,7 @@ const DataCRUD = () => {
           <div className="DataCRUD-Wrapper">
             <div className="ZonaBotones">
                 <button onClick={showPlomeros}>Plomeros</button>
-                <button onClick={showServicios}>Servicios</button>
+                <button onClick={showServicios}><WrenchIcon />Servicios</button>
                 <button onClick={showClientes}>Clientes</button>
             </div>
             <div className="ZonaTablas">

@@ -7,7 +7,8 @@ const miReducer = (state , action) => {
                 ...state,
                 logeado:true,
                 usuario:action.payload.usuario,
-                rol: action.payload.rol
+                rol: action.payload.rol,
+                token: action.payload.token,
             };
 
         case types.logout:
@@ -15,7 +16,8 @@ const miReducer = (state , action) => {
                 ...state,
                 logeado:false,
                 usuario:null,
-                rol: null
+                rol: null,
+                token: null
             };
 
         default:

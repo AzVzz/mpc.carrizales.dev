@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap');
 
-
 *{
     box-sizing: border-box;
 }
@@ -16,39 +15,49 @@ body {
     margin: 0 auto;
 }
 div{
-    font-family: 'Inter';
+    font-family: 'Poppins';
 }
 h1{
-    font-family: 'Inter', Helvetica;
+    font-family: 'Poppins', Helvetica;
     font-size: 2em;
     margin: 0;
 }
 h2{
-    font-family: 'Inter';
+    font-family: 'Poppins';
     font-size: 1.5em;
     margin: 0;
 }
 h3{
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-weight: 100;
     margin: 0;
 }
 h4{
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     margin: 0;
 }
 h5{
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     margin: 0;
 }
 p{
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     color: #666666;
     margin: 0;
 }
 span{
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 1em;
     color: #666666;
     margin: 0;
+}
+
+textarea {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical; /* Permite al usuario ajustar la altura */
+    min-height: 180px; /* Altura mínima para adaptarse a textos largos */
 }

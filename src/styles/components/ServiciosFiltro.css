@@ -1,0 +1,61 @@
+/* styles/components/ServiciosFiltro.css */
+
+.servicios-filtro {
+    padding: 0px 20px 20px;
+    border-right: 1px solid #ccc;
+    width: 100%;
+}
+
+.servicios-filtro h3 {
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.service-item {
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.service-item input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+/* Estilos para móviles */
+@media (max-width: 768px) {
+    .servicios-filtro {
+        padding: 0;
+    }
+
+    .servicios-filtro form {
+        max-height: 40vh;
+        overflow-y: auto;
+        display: none; /* Oculta los checkboxes por defecto */
+        padding: 10px;
+        border-top: 1px solid #ccc;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .servicios-filtro.open form {
+        display: block; /* Muestra los checkboxes cuando está abierto */
+    }
+
+    .servicios-filtro h3 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #f0f0f0;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .servicios-filtro h3::after {
+        content: '▼'; /* Indicador de desplegable */
+        font-size: 0.8em;
+        margin-left: 10px;
+    }
+
+    .servicios-filtro.open h3::after {
+        content: '▲'; /* Cambia el indicador cuando está abierto */
+    }
+}

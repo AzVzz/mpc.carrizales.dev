@@ -38,7 +38,7 @@
 .input:focus + .texto_label,
 .input:not(:placeholder-shown) + .texto_label
 {
-    transform: translateY(-125%) scale(.7);
+    transform: translateY(-95%) scale(.7);
     background: white;
 }
 .input option:hover {

@@ -1,33 +1,40 @@
+/* TarjetaPlomero.css */
 
-/* Tarjeta */
-.card{
-    width: 330px;
+.card {
+    min-width: 280px; /* Ancho mínimo */
+    max-width: 320px; /* Ancho máximo */
+    height: auto;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     background-color: #fff;
-    text-align: center;
-    margin: 20px 0;
-    position: relative;
-    z-index: 1;
-    
+    display: flex;
+    flex-direction: column;
 }
 
-/* Imaegn */
-.card-img{ 
+/* Imagen */
+.card-img { 
     width: 100%;
-    height: 240px;
+    height: 300px; /* 200 */
     object-fit: cover;
     background-color: #f8f8f8;
 }
 
-/* Contenido tarjeta*/
-.card-content{
+/* Contenido tarjeta */
+.card-content {
     padding: 16px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
-/* Calificación y Disponibilidad*/
-.card-header{
+/* Cuerpo principal de la tarjeta */
+.card-body {
+    flex-grow: 1; /* Ocupa el espacio disponible en la tarjeta */
+}
+
+/* Calificación y Disponibilidad */
+.card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -35,7 +42,7 @@
 }
 
 /* Calificación */
-.rating{
+.rating {
     display: flex;
     align-items: center;
 }
@@ -56,7 +63,7 @@
 }
 
 /* Número de calificación */
-.rating-text{
+.rating-text {
     margin-left: 8px;
     font-size: 0.875rem;
     color: #000;
@@ -64,48 +71,49 @@
 }
 
 /* Tarjeta de Disponibilidad */
-.badge{
+.badge {
     font-size: 0.74rem;
     padding: 4px 8px;
     border-radius: 12px;
 }
 
 /* No Disponibilidad */
-.badge-no{
+.badge-no {
     background-color: var(--RojoSuave);
     color: black;
 }
+
 /* Disponibilidad */
-.badge-yes{
+.badge-yes {
     background-color: var(--VerdeSuave);
     color: #333;
 }
 
 /* Nombre Plomero */
-.card-title{
+.card-title {
     font-size: 1.25rem;
     font-weight: bold;
     margin: 8px 0;
     text-align: left;
 }
 
-/* Género y Años de experiencia*/
-.card-subtitle{
+/* Género y Años de experiencia */
+.card-subtitle {
     font-size: 0.875rem;
     color: #777;
     margin-bottom: 12px;
     text-align: left;
 }
 
-/* Apartado de Dias de trabajo y Lugar */
-.card-details{
+/* Apartado de Días de trabajo y Lugar */
+.card-details {
     display: flex;
     justify-content: space-between;
     margin-bottom: 16px;
 }
 
-/* Dias de trabajo y Lugar */
-.detail{
+/* Días de trabajo y Lugar */
+.detail {
     display: flex;
     align-items: center;
     font-size: 0.875rem;
@@ -113,12 +121,12 @@
 }
 
 /* Icono calendario y marcador */
-.detail svg{
+.detail svg {
     margin-right: 4px;
 }
 
 /* Apartado servicios */
-.card-services{
+.card-services {
     display: flex;
     justify-content: space-between;
     margin-bottom: 16px;
@@ -133,6 +141,18 @@
     margin-bottom: 8px;
 }
 
+.service span {
+    display: -webkit-box;
+    -webkit-line-clamp: 1; /* Limita a 2 líneas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    
+    /* Soporte para navegadores que soportan line-clamp */
+    display: box;
+    line-clamp: 1;
+    box-orient: vertical;
+}
+
 /* Icono servicio(s) */
 .service svg {
     margin-right: 4px;
@@ -141,7 +161,7 @@
     stroke: #555;
 }
 
-.button{
+.button {
     width: 100%;
     padding: 8px 16px;
     font-size: 1rem;
@@ -150,42 +170,9 @@
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    margin-top: auto;
 }
 
-.button:hover{
+.button:hover {
     background-color: #333;
-}
-
-
-
-
-.ZonaBusqueda-texto{
-    font-family: sans-serif;
-    font-weight: 100;
-    font-size: 20px;
-    padding-bottom: 10px;
-    margin: 0;
-    color: black;
-}
-.caja-servicios{
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    font-family: sans-serif;
-    padding: 5px;
-}
-.caja-servicios:hover{
-    transition: 0.2s;
-    background-color: var(--AzulPrincipal);
-    border-radius: 3px;
-    color: white;
-}
-
-@media (max-width: 480px){
-    .card{
-        width: 360px;
-    }
-    .card-img{
-        height: 300px;
-    }
 }

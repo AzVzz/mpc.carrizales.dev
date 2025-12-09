@@ -1,0 +1,153 @@
+/* src/components/EditarCamposPlomero.css */
+
+/* Estilo general de la tarjeta */
+.card-perfil-campos-plomero {
+  width: 100%;
+  max-width: 1800px; /* Equivalente a max-w-2xl */
+  margin: 0 auto; /* Centrado horizontal */
+  border: 1px solid #e2e8f0; /* Border similar a Tailwind */
+  border-radius: 8px; /* Bordes redondeados */
+  background-color: #ffffff; /* Fondo blanco */
+  font-family: Arial, sans-serif; /* Fuente similar a Tailwind */
+}
+
+/* Encabezado de la tarjeta */
+.card-header-perfil-campos-plomero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0; /* Línea divisoria */
+  background-color: #f9fafb; /* Fondo gris claro */
+}
+
+/* Título de la tarjeta */
+.card-title-perfil-campos-plomero {
+  font-size: 1.5rem; /* Equivale a text-lg */
+  font-weight: 600; /* Negrita */
+  margin: 0; /* Sin margen */
+  color: #1a202c; /* Texto gris oscuro */
+}
+
+/* Contenido de la tarjeta */
+.card-content-perfil-campos-plomero {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cada campo dentro de la tarjeta */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Etiqueta de cada campo */
+.field-label {
+  font-weight: 600; /* Negrita, similar a font-semibold */
+  font-size: 1rem; /* Tamaño de fuente base */
+  margin-bottom: 8px; /* Espacio debajo de la etiqueta */
+  color: #4a5568; /* Texto gris */
+}
+
+/* Valor del campo, puede contener iconos y texto */
+.field-value {
+  display: flex;
+  align-items: center;
+}
+
+/* Texto dentro de los valores de los campos */
+.field-text {
+  margin-left: 8px; /* Espacio entre el icono y el texto */
+  font-size: 1rem; /* Tamaño de fuente base */
+  color: #2d3748; /* Texto gris oscuro */
+}
+
+/* Lista de elementos */
+.list {
+  list-style: none; /* Sin viñetas */
+  padding-left: 0; /* Sin padding izquierdo */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Equivale a grid-cols-2 */
+  gap: 8px; /* Espacio entre elementos, similar a gap-2 */
+}
+
+/* Cada elemento de la lista */
+.list-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Texto dentro de los elementos de la lista */
+.list-text {
+  margin-left: 8px; /* Espacio entre el icono y el texto */
+  font-size: 1rem; /* Tamaño de fuente base */
+  color: #2d3748; /* Texto gris oscuro */
+}
+
+/* Estilo para los elementos de direcciones que no tienen icono */
+.field .list-item .list-text {
+  margin-left: 0; /* Sin margen si no hay icono */
+}
+
+/* Estilo para los títulos de secciones */
+.card-content-perfil-campos-plomero h3 {
+  font-size: 1.125rem; /* Equivale a text-lg */
+  font-weight: 600; /* Negrita */
+  margin-bottom: 8px; /* Espacio debajo del título */
+  color: #2d3748; /* Texto gris oscuro */
+}
+
+/* Párrafo de dirección de trabajo */
+.field .list-text {
+  color: #4a5568; /* Texto gris */
+}
+
+/* Respuesta de no hay información */
+.list-item span {
+  color: #a0aec0; /* Texto gris claro */
+}
+
+.textarea {
+  width: 100%;
+  min-height: 40px;
+  max-height: 200px;
+  overflow: hidden;
+  resize: none;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.service-info-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semi-transparente */
+  z-index: 1000;
+}
+
+.service-info-content {
+  max-width: 460px;
+  width: 98%;
+  position: relative;
+  padding: 15px;
+}
+
+
+@media (max-width: 768px) {
+  .list {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  /* Añade este CSS a tu hoja de estilos */
+
+  .card-perfil-campos-plomero {
+    position: relative; /* Asegura que el overlay se posicione relativo a este contenedor */
+  }
+}

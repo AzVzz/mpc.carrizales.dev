@@ -73,6 +73,8 @@ const Notificaciones = ({ message, setMessage }) => {
             <div className={`CodigoIncorrecto ${message === 'wrongCode' ? 'show' : 'hide'}`}>
                 <p>Código Incorrecto</p>
             </div>
+
+            
         </>
     );
 };

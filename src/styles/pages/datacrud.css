@@ -14,7 +14,7 @@ Parte del codigo DataCRUD.jsx
 }
 
 .ZonaBotones {
-    width: 20%;
+    width: 10%;
     background-color: none;
     display: flex;
     flex-direction: column;
@@ -24,12 +24,23 @@ Parte del codigo DataCRUD.jsx
 }
 
 .ZonaBotones button {
-    width: 100%;
-    margin-bottom: 10px;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  width: 110px;
+  justify-content: center;
+  align-items: center;
+}
+
+.ZonaBotones button svg {
+  width: 16px; /* Ajusta el tamaño del ícono según sea necesario */
+  height: 16px;
+  vertical-align: middle;
 }
 
 .ZonaTablas {
-    width: 80%;
+    width: 90%;
     background-color: white;
     display: flex;
     flex-direction: column;
@@ -59,6 +70,22 @@ Tablas
   font-size: 1.7em;
 }
 
+.titulo-servicios-button {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  width: 110px;
+  justify-content: center;
+  align-items: center;
+}
+
+.titulo-servicios-button svg {
+  width: 16px; /* Ajusta el tamaño del ícono según sea necesario */
+  height: 16px;
+  vertical-align: middle;
+}
+
 .tabla-container{
   width: 100%;
   overflow-x: auto; /* Para permitir el desplazamiento horizontal*/
@@ -66,9 +93,9 @@ Tablas
 
 .tablaServicios {
   width: 100%;
-  min-width: 1200px;
+  min-width: auto;
   border-collapse: collapse;
-  margin: 20px 0;
+  margin: 0;
   font-size: 17px;
   text-align: left;
 }
@@ -97,6 +124,19 @@ Tablas
 }
   
 @media (max-width: 600px) {
+  .DataCRUD-Wrapper {
+    flex-direction: column;
+  }
+  .ZonaBotones {
+    width: 100%;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .ZonaTablas {
+    padding: 10px;
+    width: 100%;
+  }
   .tablaServicios {
     font-size: 14px;
   }
@@ -104,6 +144,9 @@ Tablas
   .tablaServicios th,
   .tablaServicios td {
     padding: 8px;
+  }
+  .titulo-servicios-button {
+    width: auto;
   }
 }
   

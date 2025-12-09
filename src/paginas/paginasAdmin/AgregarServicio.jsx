@@ -1,74 +1,76 @@
-import { useEffect, useState } from "react"
-import Notificaciones from "../../Components/Notificaciones";
+import { useEffect, useState } from "react";
+import POSTservices from "../../dbmpc/Servicios/POSTServices";
+import PUTservices from "../../dbmpc/Servicios/PUTservices"; // Importa el nuevo servicio
 
+const AgregarServicio = ({ isVisible, onClose, servicio, fetchServices, setMessage }) => {
+    const { postService, loading: loadingPost } = POSTservices();
+    const { putService, loading: loadingPut } = PUTservices();
+    const role_id = localStorage.getItem('role_id');
 
-const AgregarServicio = ({ isVisible, onClose }) => {
+    if (role_id !== '3') {
+        return <p>No tienes permiso para agregar o editar servicios.</p>;
+    }
 
-    const [servicios, setServicios] = useState([]);
     const [nombre, setNombre] = useState('');
-    const [descripcion, setDescripcion] = useState('')
-    const [message, setMessage] = useState(null);
+    const [descripcion, setDescripcion] = useState('');
+
+    // Actualiza los campos del formulario cuando se selecciona un servicio
+    useEffect(() => {
+        if (servicio) {
+            setNombre(servicio.name);
+            setDescripcion(servicio.description);
+        } else {
+            resetForm();
+        }
+    }, [servicio]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-    
+        const serviceData = { nombre, descripcion };
+
         try {
-          const response = await fetch('http://localhost:5000/api/servicios/agregar-servicio', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ nombre, descripcion }),
-          });
-    
-          if (response.ok) {
-            const nuevoServicio = await response.json();
-            setServicios([...servicios, nuevoServicio.servicio]);
-            setMessage('success');
-            setNombre('')
-            setDescripcion('')
-            onClose();
-          } else if (response.status === 409){
-            setMessage('duplicate');
-          } else {
-            setMessage('fail');
-          }
-        } catch (error) {
-          console.error('Error en la solicitud:', error);
-          setMessage('fail');
-        }
-      };
-    
-
-    useEffect(() => {
-        const fetchServicios = async () => {
-            try {
-                const response = await fetch('http://localhost:5000/api/servicios/obtener-servicios');
-                const data = await response.json();
-                setServicios(data);
-            } catch (error) {
-            console.error('Error al obtener los servicios:', error);
+            if (servicio) {
+                // Modo de edición: usa PUT
+                await putService(serviceData, servicio.id);
+            } else {
+                // Modo de creación: usa POST
+                await postService(serviceData);
             }
-        };
+            fetchServices(); // Refresca la lista de servicios
+            setMessage('success');
+            resetForm();
+            onClose();
+        } catch (error) {
+            console.error('Error en la solicitud:', error);
+            setMessage('fail');
+        }
+    };
 
-        fetchServicios();
-    }, []);
+    const resetForm = () => {
+        setNombre('');
+        setDescripcion('');
+    };
+
+    const handleClose = () => {
+        resetForm();
+        onClose();
+    };
 
     if (!isVisible) return null;
 
     return (
-        <>
         <div className="modal-overlay">
             <div className="modal-content">
-                <button className="modal-close-button" onClick={onClose}>X</button>
+                <button className="modal-close-button" onClick={handleClose}>X</button>
                 <div className="ContenedorZAP">
                     <form onSubmit={handleSubmit} className="ZonaAgregarPlomero">
-                        <h1 className="TituloAgregarPlomero">Agregar Plomero</h1>
+                        <h1 className="TituloAgregarPlomero">
+                            {servicio ? 'Editar Servicio' : 'Agregar Servicio'}
+                        </h1>
 
-                        {/* Nombre Servicio */}
                         <label className="label">
                             <span className="texto--a-p">Nombre de servicio</span>
-                            <input 
+                            <input
                                 type="text"
                                 value={nombre}
                                 onChange={(e) => setNombre(e.target.value)}
@@ -77,10 +79,9 @@ const AgregarServicio = ({ isVisible, onClose }) => {
                             />
                         </label>
 
-                        {/* Descripción Servicio */}
                         <label className="label">
                             <span className="texto--a-p">Descripción de servicio</span>
-                            <input 
+                            <textarea
                                 type="text"
                                 value={descripcion}
                                 onChange={(e) => setDescripcion(e.target.value)}
@@ -89,17 +90,14 @@ const AgregarServicio = ({ isVisible, onClose }) => {
                             />
                         </label>
 
-                        <button onClick={handleSubmit} className="btn-ap">Agregar</button>
-
-                        <Notificaciones message={message} setMessage={setMessage}/>
-
+                        <button type="submit" className="btn-ap" disabled={loadingPost || loadingPut}>
+                            {servicio ? 'Editar' : 'Agregar'}
+                        </button>
                     </form>
                 </div>
             </div>
         </div>
-            {/* Eliminar className= contenedorServicios y  tablaServicios */}
-        </>
-    )
-  }
-  
-  export default AgregarServicio
+    );
+};
+
+export default AgregarServicio;

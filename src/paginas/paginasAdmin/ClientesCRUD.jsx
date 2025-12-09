@@ -1,21 +1,23 @@
 import { useEffect, useState } from "react";
+import AddCircleIcon from "../../iconos/AddCircleIcon";
 
 const ClientesCRUD = () => {
     const [clientes, setClientes] = useState([]);
 
     useEffect(() => {
         const fetchClientes = async () => {
-            try {
-                const response = await fetch('http://localhost:5000/api/clientes');
-                const data = await response.json();
-                setClientes(data);
-            } catch (error) {
+          try {
+            const response = await fetch('https://mpc.carrizales.dev/api/users');
+            const data = await response.json();
+            const clientesFiltrados = data.filter(cliente => cliente.role_id === 1); // Filtrar por role_id
+            setClientes(clientesFiltrados);
+          } catch (error) {
             console.error('Error al obtener los Clientes:', error);
-            }
+          }
         };
-
+      
         fetchClientes();
-    }, []);
+      }, []);
 
 
     const handleEliminarCliente = async (username) => {
@@ -48,7 +50,7 @@ const ClientesCRUD = () => {
     <>
         <div className="Header-Servicios">
             <h2 className="titulo-servicios">Clientes</h2>
-            <button>Agregar</button>
+            <button className="titulo-servicios-button" onClick={() => handleOpenModal()}><AddCircleIcon/>Agregar</button>
         </div>
         <div className="tabla-container">
             <table className="tablaServicios">
@@ -65,23 +67,23 @@ const ClientesCRUD = () => {
                 </thead>
                 <tbody>
                     {clientes.map((cliente) => (
-                        <tr key={cliente._id}>
-                            <td>{cliente.username}</td>
-                            <td>{cliente.phone}</td>
-                            <td>{cliente.postalCode}</td>
-                            <td>{cliente.placeName}</td>
-                            <td>{cliente.state}</td>
-                            <td>{cliente.city}</td>
-                            <td>
-                                <button className="tabla-acciones--editar">Editar</button>
-                                <button 
-                                    className="tabla-acciones--eliminar"
-                                    onClick={() => handleEliminarCliente(cliente.username)}
-                                >Eliminar</button>
-                            </td>
+                        <tr key={cliente.id}>
+                        <td>{cliente.username}</td>
+                        <td>{cliente.phone}</td>
+                        <td>{cliente.direction ? cliente.direction.postal_code : 'Sin Dirección'}</td>
+                        <td>{cliente.direction ? cliente.direction.neighborhood : 'Sin Dirección'}</td>
+                        <td>{cliente.direction ? cliente.direction.state : 'Sin Dirección'}</td>
+                        <td>{cliente.direction ? cliente.direction.city : 'Sin Dirección'}</td>
+                        <td>
+                            <button className="tabla-acciones--editar">Editar</button>
+                            <button 
+                            className="tabla-acciones--eliminar"
+                            onClick={() => handleEliminarCliente(cliente.username)}
+                            >Eliminar</button>
+                        </td>
                         </tr>
                     ))}
-                </tbody>
+                    </tbody>
             </table>
         </div>
     </>

@@ -7,6 +7,16 @@
     padding: 16px;
     position: relative;
 }
+.header-isotipo--blanco{
+    width: 70px;
+}
+
+.menu-nav h1{
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: .9px;
+    margin-right: 10px;
+}
 .menu-button,
 .icon-button {
     background: none;
@@ -29,6 +39,7 @@
 
 .header-actions {
     display: flex;
+    align-items: center;
     gap: 10px;
 }
 
@@ -68,6 +79,9 @@
 .menu-nav {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
     gap: 10px;
 }
 
@@ -80,6 +94,8 @@
     color: #333;
     transition: background-color 0.2s ease, color 0.2s ease;
     border-radius: 6px;
+    font-size: 15px;
+    
 }
 
 .menu-item:hover {
@@ -87,9 +103,37 @@
     color: #1a1a1a;
 }
 
+/* Marcar de color cuando estás en una página
 .menu-item.active {
     background-color: #f0f0f0;
     color: #1a1a1a;
+}
+*/
+
+.login-register {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.register,
+.login {
+    text-decoration: none;
+    padding: 0 5px; /* Espaciado horizontal interno */
+    color: #f0f0f0;
+    transition: color 0.2s ease;
+}
+
+.register.active,
+.login.active {
+    text-decoration: underline;
+}
+
+.header-login-register {
+    display: none;
+}
+.side-login-register {
+    display: none;
 }
 
 .navbar-button{
@@ -107,13 +151,26 @@
     color: black;
 }
 
+.deslogearse {
+    display: none;
+}
+
+/* Estilos para computadoras */
 @media (min-width: 768px) {
     .header{
         flex-direction: row-reverse;
         z-index: 1;
-        
+    }
+    .header-isotipo--azul{
+        display: none;
     }
     .menu-button {
+        display: none;
+    }
+    .header-login-register {
+        display: flex;
+    }
+    .side-login-register {
         display: none;
     }
 
@@ -139,5 +196,65 @@
     }
     .icon{
         display: none;
+    }
+}
+
+/* Estilos para celular */
+@media (max-width: 767px){
+    .side-menu {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+    .menu-nav {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        height: auto;
+        gap: 10px;
+        width: 100%;
+    }
+    /* Escondemos el login-register del header */
+    .header-login-register {
+        display: none;
+    }
+    /* Mostramos el login-register del side-menu */
+    .side-login-register {
+        display: flex;
+        flex-direction: column;
+    }
+    .side-login-register .register, .login{
+        color: #333;
+    }
+    .side-login-register p {
+        display: none;
+    }
+    .menu-item {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .header-isotipo--blanco {
+        display: none;
+    }
+    .header-isotipo--azul {
+        width: 130px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    .menu-title {
+        color: black; /* Cambiar color del título a azul en móviles */
+        margin-bottom: 10px;
+        display: none;
+    }
+    .deslogearse {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        background-color: red;
     }
 }

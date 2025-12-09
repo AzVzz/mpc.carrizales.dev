@@ -1,0 +1,223 @@
+.info-card {
+  background-color: white;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+}
+
+.info-card h2{
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.info-card-close {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  border-radius: 50%;
+  padding: 0px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  z-index: 9;
+}
+
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.info-card-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.info-card-header-content {
+  flex: 1;
+}
+
+.info-card-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: black;
+}
+
+.info-card-date {
+  font-size: 0.8rem;
+  color: gray;
+}
+
+.info-card-rating {
+  font-size: 1rem;
+  color: black;
+}
+
+.info-card-rating  span{
+  font-size: 1rem;
+  color: black;
+}
+
+.info-card-title,
+.info-card-section-title {
+  font-size: 1rem;
+  margin: 10px 0 5px;
+  font-weight: 300;
+}
+
+.info-card-services {
+  display: flex;
+  gap: 13px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.info-card-services p{
+    font-size: .85rem;
+}
+
+.info-card-service {
+  border-radius: 3px;
+  padding: 1px 2px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.info-card-textarea {
+  width: 100%;
+  min-height: 60px;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 0.9rem;
+  resize: none;
+  cursor: none;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+}
+
+.info-card-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-card-evidence-btn {
+  border-radius: 5px;
+  padding: 5px 10px;
+  height: 28px;
+  background-color: white;
+  border: none;
+  color: #666666;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  width: 50%;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+  justify-content: space-between;
+}
+
+.info-card-evidence-btn p{
+    color: #333;
+    text-decoration: underline;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.custom-divider {
+    width: 100%; /* Ajusta el ancho según lo que desees */
+    margin: 15px auto; /* Centra la línea horizontal */
+    border: none;
+    border-top: 1px solid #ccc; /* Color y grosor de la línea */
+}
+
+.info-card-rating-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.info-card-avatar-small {
+  width: 33px; /* Ajusta el tamaño para que sea más pequeño que el avatar principal */
+  height: 33px;
+  border-radius: 50%;
+}
+
+.info-card-rating-stars {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.confirm-service {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 2px;
+}
+
+.rechazar {
+  background-color: red;
+}
+
+
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.star {
+  font-size: 1.3rem;
+  color: grey;
+  cursor: pointer;
+}
+
+.star.filled {
+  color: black;
+}
+
+.rating-number {
+  margin-left: 10px;
+  font-size: 1.2rem;
+}
+
+/* Opcional: estilo para estrellas vacías en la sección "Calificación enviada" */
+.star.empty {
+  color: grey;
+}
+
+@media (max-width: 768px) {
+    .info-card-header {
+        gap: 5px;
+    }
+    .info-card-header-content {
+        font-size: .8rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 1; /* Limita a 2 líneas */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        
+        /* Soporte para navegadores que soportan line-clamp */
+        display: box;
+        line-clamp: 1;
+        box-orient: vertical;
+        
+    }
+    .info-card-name{
+        font-size: 1rem;
+        max-width: 100%; /* Se respetará este ancho máximo */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex-shrink: 1; /* Permite que el h2 se reduzca si es necesario */
+    }
+}

@@ -1,147 +1,81 @@
-.App{
-    display: flex;
-    flex-direction: column;
-    gap: 0; /* Elimina el gap entre el menú y el contenido si no es necesario */
-    position: relative;
-    z-index: 10;
-    height: 100vh; /* Asegura que .App ocupe toda la altura de la ventana */
+/* App.css */
+
+
+/* Asegurar box-sizing global */
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
-.ZonaBusqueda-header {
-    width: fit-content;
-    background-color: #dadada; /* Color de fondo */
-    padding: 10px;
+/* Estilos Generales */
+.App {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    z-index: 10;
 }
 
 .ContenedorPrincipal {
-    width: 100%; /* Ajusta el ancho al 80% del contenedor padre, dándole un aspecto más centrado */
-    overflow-x: hidden; /* Asegura que no haya desbordamiento horizontal visible */
+    display: flex;
+    flex-direction: column;
     flex-grow: 1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    width: 100%;
+    overflow-x: hidden;
     box-sizing: border-box;
-    margin: 0 auto; /* Centra el contenedor horizontalmente */
-    position: relative;
-    z-index: 1;
-    height: calc(100vh - 64px);
-}
-
-.Contenedor-SolicitaPlomero{
-    display: grid;
-    grid-template-columns: 1fr 3fr; /* 1 parte para ZonaBusqueda y 3 partes para ZonaTarjetas */
-    gap: 20px;
-    align-items: start;
-    padding: 20px;
-    max-width: 1200px;
     margin: 0 auto;
+    max-width: 1600px;
 }
 
-.ZonaBusqueda {
-    background-color: #ffffff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    height: fit-content;
-}
-
-.ZonaTarjetas {
-    max-width: 1200px; /* Esto asegura que el contenido no se extienda más allá de este ancho */
+.layout {
     display: flex;
-    flex-wrap: wrap; /* Esto permitirá que las tarjetas se ajusten a la siguiente fila si no caben en una sola */
-    justify-content: center; /* Centra las tarjetas horizontalmente */
-    align-items: flex-start; /* Alinea las tarjetas en la parte superior */
-    gap: 20px; /* Espacio entre las tarjetas */
-    padding: 10px;
-    width: 100%; /* Asegura que ocupe todo el ancho del contenedor padre */
-    position: relative;
-    z-index: 2;
+    flex-direction: row;
+    flex-grow: 1; /* Permite que .layout ocupe todo el espacio vertical disponible */
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
-    .ZonaTarjetas {
-        max-width: 1200px;
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-        grid-auto-rows: auto;
-        grid-gap: 20px;
-        justify-items: center;
-        align-items: start;
-        padding: 10px;
-        width: 100%;
-        position: relative;
-    }
+.sidebar {
+    flex: 0 0 300px;
+    background-color: #f9f9f9;
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 100%;
 }
 
-@media (max-width: 480px){
-    .ContenedorPrincipal{
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+.main-content h2{
+    font-size: 1.4em;
+    font-weight: 500;
+}
+
+/* ZonaTarjetas */
+.ZonaTarjetas {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+@media (max-width: 768px) {
+    .layout {
         flex-direction: column;
-        justify-content: flex-start;
-        align-items: center;
-        padding-top: 15px; 
-        width: 100%;
-        height: 100%;
     }
-
-    /*
-    .ZonaBusqueda-header{
+    .sidebar {
+        flex: 0;
+    }
+    .ZonaTarjetas {
         width: auto;
-        background-color: #fafafa;
-        padding: 10px;
-        border-radius: 6px 6px 6px 6px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        margin-bottom: 10px;
-    }
-    */
-
-    .ZonaBusqueda{
-        width: 90%;
-        position: relative;
-        background-color: red;
-        border-radius: 6px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        padding: 0px;
-        transition: all 0.3s ease;
-        border-radius: 0px;
-    }
-    .ZonaBusquedaActivado{
-        position: absolute;
-        top: 100%;
-        left: 0;
-        z-index: 7;
-        background-color: #fafafa;
-        box-shadow: 0 5px 4px rgba(0, 0, 0, 0.5);
-        border-radius: 6px 6px 6px 6px;
-        padding: 10px;
-        font-size: 18px;
-        transition: all 0.3s ease;
-        width: 100%;
-        margin-top: 5px;
-    }
-    .ZonaBusquedaActivado::before{
-        content: '';
-        position: absolute;
-        top: -10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 0;
-        height: 0;
-        border-left: 10px solid transparent;
-        border-right: 10px solid transparent;
-        border-bottom: 10px solid #fafafa;
-    }
-    .ZonaBusqueda-item {
-        padding: 10px;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-    }
-    
-    .ZonaBusqueda-item:hover {
-        background-color: var(--AzulPrincipal);
-        color: white;
-    }
-    
-    .ZonaBusqueda-item:not(:last-child) {
-        border-bottom: 1px solid #eee;
     }
 }

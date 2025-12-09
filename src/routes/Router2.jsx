@@ -1,16 +1,14 @@
-import { Routes, Route, Navigate } from "react-router-dom"
-import Principal from "../paginas/Principal"
-import Plomeros from "../paginas/Plomeros"
-import Perfil from "../paginas/Perfil"
-import Contactanos from "../paginas/Contactanos"
-import Acerca from "../paginas/Acerca"
-import Error404 from "../paginas/Error404"
-import Informacion from "../paginas/Informacion"
-import Context from "../contexto/Context"
-import { useContext } from "react"
-import DataCRUD from "../paginas/paginasAdmin/DataCRUD"
-
-
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useContext } from "react";
+import Context from "../contexto/Context";
+import Principal from "../paginas/Principal";
+import Plomeros from "../paginas/Plomeros";
+import Perfil from "../paginas/Perfil";
+import Error404 from "../paginas/Error404";
+import Informacion from "../paginas/Informacion";
+import DataCRUD from "../paginas/paginasAdmin/DataCRUD";
+import RequestVerificationCode from "../paginas/RequestVerificationCode";
+import VerifyCode from "../paginas/VerifyCode";
 
 const Router2 = () => {
 
@@ -19,19 +17,17 @@ const Router2 = () => {
   return (
     <>
     <Routes>
-        <Route path="/*" element={<Navigate to="principal"/>}/>
+        <Route path="/" element={<Navigate to="principal"/>}/>
         <Route path='principal' element={<Principal/>}/>
-        <Route path='acerca' element={<Acerca/>}/>
-        <Route path='contactanos' element={<Contactanos/>}/>
         <Route path='perfil' element={<Perfil/>}/>
         <Route path='plomeros' element={<Plomeros/>}/>
         {rol === 'admin' && (
-          <>
           <Route path='paneldeadministracion' element={<DataCRUD/>}/>
-          </>
         )}
         <Route path='info/:nombre' element={<Informacion/>}/>
-        <Route path='/*' element={<Error404/>}/>
+        <Route path='reset-contraseña' element={<RequestVerificationCode/>}/>
+        <Route path='verificar-codigo' element={<VerifyCode/>}/>
+        <Route path='*' element={<Error404/>}/>
     </Routes>
 
     </>

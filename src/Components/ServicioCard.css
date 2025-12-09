@@ -1,0 +1,174 @@
+.servicios-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Espacio entre cada tarjeta */
+}
+
+.servicio-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+  max-width: auto;
+  width: 100%;
+}
+
+.servicio-fecha-evento {
+  display: flex;
+  flex-direction: row;
+}
+
+.servicio-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.servicio-header {
+  display: flex;
+  flex-direction: column;
+  width: 60%;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.servicio-info h2 {
+  margin: 0;
+  font-size: 1.4em;
+  font-weight: 500;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-grow: 1;
+  text-overflow: ellipsis;
+  align-self: start;
+}
+
+.fecha-y-evento{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Alinea la fecha y el estatus en los extremos verticales */
+  align-items: flex-end; /* Alinea el contenido hacia la derecha */
+  width: 40%;
+  padding: 2px;
+}
+
+.estatus-evento{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.estatus-evento span{
+  font-size: .6rem;
+}
+
+.fecha {
+  font-size: .75em;
+  color: gray;
+  margin-top: -5px;
+  text-align: right;
+}
+
+.con {
+    font-size: .8em;
+    width: 100%;
+}
+
+.nombre-plomero-container {
+  width: 100%;
+}
+
+.usuario-nombre {
+  font-size: 1em;
+
+}
+
+.contenedor-button-vermas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 16%;
+}
+
+.estatus-texto {
+  position: relative;
+  font-size: 0.8rem;
+  color: #333;
+}
+
+.estatus-texto::before {
+  content: "";
+  display: inline-block;
+  width: 10px; /* Tamaño del círculo */
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.aprobado::before {
+  background-color: green; /* Color del círculo para aprobado */
+}
+
+.pendiente::before {
+  background-color: orange; /* Color del círculo para pendiente */
+}
+
+/* Estilos responsivos para móviles */
+@media (max-width: 768px) {
+    .servicio-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .servicio-info h2 {
+        font-size: 1rem;
+        max-width: 100%; /* Se respetará este ancho máximo */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex-shrink: 1; /* Permite que el h2 se reduzca si es necesario */
+    }
+    .fecha {
+        font-size: .65rem;
+        flex-shrink: 0;
+    }
+    .con {
+        font-size: .7rem;
+    }
+    .usuario-nombre {
+        font-size: .8rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 1; /* Limita a 2 líneas */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        
+        /* Soporte para navegadores que soportan line-clamp */
+        display: box;
+        line-clamp: 1;
+        box-orient: vertical;
+    }
+    .ver-mas-btn {
+        width: auto;
+        font-size: .7rem;
+        padding: 4px 8px;
+    }
+}
+
+/* Estilos responsivos para computadoras */
+@media (min-width: 1024px) {
+    .fecha {
+        margin-bottom: 4px;
+        margin-left: 15px;
+    }
+    .usuario-nombre {
+        margin-left: 15px;
+    }
+}

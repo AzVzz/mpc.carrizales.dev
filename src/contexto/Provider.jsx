@@ -1,5 +1,6 @@
-import { useEffect, useReducer } from "react"
-import Context from "./Context"
+// src/contexto/Provider.jsx
+import { useReducer } from "react";
+import Context from "./Context";
 import miReducer from "./miReducer";
 import types from "./types";
 
@@ -7,60 +8,74 @@ const initialState = {
     logeado: false,
     usuario: null,
     rol: null,
-}
+    token: null,
+};
 
+const initializer = () => {
+    const usuarioGuardado = localStorage.getItem('usuario');
+    const rolGuardado = localStorage.getItem('rol');
+    const tokenGuardado = localStorage.getItem('token');
+
+    if (usuarioGuardado && tokenGuardado) {
+        return {
+            logeado: true,
+            usuario: JSON.parse(usuarioGuardado),
+            rol: rolGuardado,
+            token: tokenGuardado
+        };
+    }
+    return initialState;
+};
 
 const Provider = ({ children }) => {
+    const [autentificacion, dispatch] = useReducer(miReducer, initialState, initializer);
 
-    const [autentificacion, dispatch]= useReducer(miReducer, initialState);
-
-    useEffect(() => {
-        const usuarioGuardado = localStorage.getItem('usuario');
-        const rolGuardado = localStorage.getItem('rol');
-
-        if (usuarioGuardado && rolGuardado) {
-            dispatch({
-                type: types.login,
-                payload: {
-                    usuario: JSON.parse(usuarioGuardado),
-                    rol: rolGuardado
-                }
-            });
+    const logearse = (username, role_id, token, state, city, userId) => {
+        console.log('Datos:', username, role_id, token, state, city, userId);
+    
+        let rol = 'cliente';
+        if(role_id === 2) {
+            rol = 'plomero';
+        } else if (role_id === 3) {
+            rol = 'admin';
         }
-    }, []);
-
-    const logearse = (user, rol) => {
-        const rolesValidos = ['admin', 'plomero', 'cliente'];
-        const rolFinal = rolesValidos.includes(rol) ? rol : 'cliente';
+    
+        // Crear el objeto usuario con las propiedades necesarias, incluyendo userId
+        const usuarioData = { username, state, city, userId };
+    
         const action = {
-            type:types.login,
-            payload: { usuario: user, rol: rolFinal },
+            type: types.login,
+            payload: { usuario: usuarioData, rol, token }
         };
         dispatch(action);
-
-        localStorage.setItem('usuario', JSON.stringify(user));
+    
+        // Guardar en localStorage
+        localStorage.setItem('usuario', JSON.stringify(usuarioData));
         localStorage.setItem('rol', rol);
-    }
+        localStorage.setItem('token', token);
+        localStorage.setItem('role_id', role_id);
+        localStorage.setItem('userId', userId); 
+    
+        localStorage.removeItem('selectedServices');
+    };
 
-    const deslogearse = (user, rol) => {
+    const deslogearse = () => {
         const action = {
-            type:types.logout,
-        }
-        dispatch(action)
+            type: types.logout
+        };
+        dispatch(action);
+        localStorage.removeItem('usuario');
+        localStorage.removeItem('rol');
+        localStorage.removeItem('token');
+        localStorage.removeItem('role_id');
+        localStorage.removeItem('userId');
+    };
 
-        localStorage.removeItem('usuario', JSON.stringify(user));
-        localStorage.removeItem('rol', rol);
-    }
+    return (
+        <Context.Provider value={{ ...autentificacion, logearse, deslogearse }}>
+            {children}
+        </Context.Provider>
+    );
+};
 
-  return (
-    <Context.Provider value={{
-        ...autentificacion, 
-        logearse, 
-        deslogearse,
-        }}>
-        {children}
-    </Context.Provider>
-  )
-}
-
-export default Provider
+export default Provider;
